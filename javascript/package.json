@@ -1,0 +1,11 @@
+{
+  "name": "henmesh-sdk-examples-javascript",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@hendoi/henmesh": "0.1.8"
+  },
+  "scripts": {
+    "example:usage": "node examples/usage.mjs"
+  }
+}
