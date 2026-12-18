@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Example: usage — HENMESH SDK 0.1.2."""
+"""Example: usage — HENMESH SDK 0.2.1."""
 """
 Problem
     Demonstrate `usage` for early screening workflows.

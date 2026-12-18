@@ -1,5 +1,5 @@
 /**
- * Problem: TypeScript example for `cadFormats` (HENMESH 0.1.8).
+ * Problem: TypeScript example for `geometry` (HENMESH 0.2.1).
  * Screening only — not certification CFD/FEA.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -15,12 +15,12 @@ async function main(): Promise<void> {
   const client = new Client({ apiKey: process.env.HENMESH_API_KEY ?? "offline-mock-key" });
   let out: Record<string, unknown>;
   try {
-    out = (await (client as any).cadFormats()) as Record<string, unknown>;
+    out = (await (client as any).geometry()) as Record<string, unknown>;
   } catch (e) {
     const err = e as Error;
-    out = { mock: true, method: "cadFormats", message: err.message };
+    out = { mock: true, method: "geometry", message: err.message };
   }
-  writeFileSync(join(RESULTS, "cadFormats_ts.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "geometry_ts.json"), JSON.stringify(out, null, 2));
 }
 
 void main();

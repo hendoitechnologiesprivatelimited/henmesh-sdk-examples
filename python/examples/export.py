@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Example: mesh_3d_wing — HENMESH SDK 0.1.2."""
+"""Example: export — HENMESH SDK 0.2.1."""
 """
 Problem
-    Demonstrate `mesh_3d_wing` for early screening workflows.
+    Demonstrate `export` for early screening workflows.
 
 Inputs / units
     Geometry and flight parameters use SI unless noted (m, m/s, Pa, kg).
@@ -10,7 +10,7 @@ Inputs / units
 Run steps
     1. Load API key from environment (offline tests mock the HTTP layer).
     2. Build the request body in `main()`.
-    3. Invoke the verified SDK entry point for `mesh_3d_wing`.
+    3. Invoke the verified SDK entry point for `export`.
     4. Write JSON/CSV under `results/` and inspect Trust / HOLD.
 
 Interpret results
@@ -35,9 +35,10 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 def main() -> dict:
     api_key = os.environ.get("HENMESH_API_KEY", "offline-mock-key")
     client = Client(api_key=api_key)
-    proj = client.create_project({'name': 'mesh-screen', 'tags': ['examples']})
-    out = client.mesh_3d_wing({'projectId': proj.get('id', 'demo'), 'source': 'naca4:2412'}, await_job=False)
-    (RESULTS / "mesh_3d_wing.json").write_text(json.dumps(out, indent=2, default=str))
+    geom = client.geometry({'code': 'naca4:2412', 'n': 81})
+    mesh = client.generate({'geometry': geom, 'targetEdgeLength': 0.02})
+    out = client.export({'mesh': mesh, 'format': 'json'})
+    (RESULTS / "export.json").write_text(json.dumps(out, indent=2, default=str))
     return out
 
 

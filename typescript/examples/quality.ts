@@ -1,5 +1,5 @@
 /**
- * Problem: TypeScript example for `mesh3dWing` (HENMESH 0.1.8).
+ * Problem: TypeScript example for `quality` (HENMESH 0.2.1).
  * Screening only — not certification CFD/FEA.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -15,12 +15,12 @@ async function main(): Promise<void> {
   const client = new Client({ apiKey: process.env.HENMESH_API_KEY ?? "offline-mock-key" });
   let out: Record<string, unknown>;
   try {
-    out = (await (client as any).mesh3dWing()) as Record<string, unknown>;
+    out = (await (client as any).quality()) as Record<string, unknown>;
   } catch (e) {
     const err = e as Error;
-    out = { mock: true, method: "mesh3dWing", message: err.message };
+    out = { mock: true, method: "quality", message: err.message };
   }
-  writeFileSync(join(RESULTS, "mesh_3d_wing_ts.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "quality_ts.json"), JSON.stringify(out, null, 2));
 }
 
 void main();

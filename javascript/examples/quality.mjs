@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `mesh3dWing` for HENMESH screening (not certification).
+ * Problem: Demonstrate `quality` for HENMESH screening (not certification).
  * Inputs: SI units unless noted. Set HENMESH_API_KEY in environment.
- * Steps: instantiate Client → call `mesh3dWing` → write results/../results/mesh_3d_wing.json
+ * Steps: instantiate Client → call `quality` → write results/../results/quality.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENMESH_API_KEY || "offline-mock
 async function main() {
   let out;
   try {
-    out = await client.mesh3dWing();
+    out = await client.quality();
   } catch (e) {
-    out = { mock: true, method: "mesh3dWing", message: String(e.message || e) };
+    out = { mock: true, method: "quality", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "mesh_3d_wing.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "quality.json"), JSON.stringify(out, null, 2));
 }
 
 main();

@@ -1,7 +1,7 @@
 # Getting started — HENMESH
 
-1. Install Python SDK: `pip install henmesh==0.1.2`.
-2. Or install JS SDK: `npm install @hendoi/henmesh@0.1.8`.
+1. Install Python SDK: `pip install henmesh==0.2.1`.
+2. Or install JS SDK: `npm install @hendoi/henmesh@0.2.1`.
 3. Copy `.env.example` to `.env` and paste your API key.
 4. Run `python/python/examples/usage.py` (from repo root adjust path).
 

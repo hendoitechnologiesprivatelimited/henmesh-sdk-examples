@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `mesh2dAirfoil` for HENMESH screening (not certification).
+ * Problem: Demonstrate `geometry` for HENMESH screening (not certification).
  * Inputs: SI units unless noted. Set HENMESH_API_KEY in environment.
- * Steps: instantiate Client → call `mesh2dAirfoil` → write results/../results/mesh_2d_airfoil.json
+ * Steps: instantiate Client → call `geometry` → write results/../results/geometry.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENMESH_API_KEY || "offline-mock
 async function main() {
   let out;
   try {
-    out = await client.mesh2dAirfoil();
+    out = await client.geometry();
   } catch (e) {
-    out = { mock: true, method: "mesh2dAirfoil", message: String(e.message || e) };
+    out = { mock: true, method: "geometry", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "mesh_2d_airfoil.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "geometry.json"), JSON.stringify(out, null, 2));
 }
 
 main();

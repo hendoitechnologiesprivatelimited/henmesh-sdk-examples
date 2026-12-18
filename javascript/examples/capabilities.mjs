@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `mesh2dSection` for HENMESH screening (not certification).
+ * Problem: Demonstrate `capabilities` for HENMESH screening (not certification).
  * Inputs: SI units unless noted. Set HENMESH_API_KEY in environment.
- * Steps: instantiate Client → call `mesh2dSection` → write results/../results/mesh_2d_section.json
+ * Steps: instantiate Client → call `capabilities` → write results/../results/capabilities.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENMESH_API_KEY || "offline-mock
 async function main() {
   let out;
   try {
-    out = await client.mesh2dSection();
+    out = await client.capabilities();
   } catch (e) {
-    out = { mock: true, method: "mesh2dSection", message: String(e.message || e) };
+    out = { mock: true, method: "capabilities", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "mesh_2d_section.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "capabilities.json"), JSON.stringify(out, null, 2));
 }
 
 main();

@@ -1,7 +1,7 @@
 /**
- * Problem: Demonstrate `createProject` for HENMESH screening (not certification).
+ * Problem: Demonstrate `export` for HENMESH screening (not certification).
  * Inputs: SI units unless noted. Set HENMESH_API_KEY in environment.
- * Steps: instantiate Client → call `createProject` → write results/../results/create_project.json
+ * Steps: instantiate Client → call `export` → write results/../results/export.json
  * Trust/HOLD: inspect decisionGate and holdCodes in the JSON response.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -18,11 +18,11 @@ const client = new Client({ apiKey: process.env.HENMESH_API_KEY || "offline-mock
 async function main() {
   let out;
   try {
-    out = await client.createProject();
+    out = await client.export();
   } catch (e) {
-    out = { mock: true, method: "createProject", message: String(e.message || e) };
+    out = { mock: true, method: "export", message: String(e.message || e) };
   }
-  writeFileSync(join(RESULTS, "create_project.json"), JSON.stringify(out, null, 2));
+  writeFileSync(join(RESULTS, "export.json"), JSON.stringify(out, null, 2));
 }
 
 main();

@@ -1,6 +1,6 @@
 # Authentication
 
-HENMESH uses **API key** authentication only (`hmsh_…`).
+HENMESH uses **API key** authentication only (`hmk_…`).
 
 Headers sent by the official SDK:
 
